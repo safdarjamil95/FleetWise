@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FleetWise - Airline Manager Aircraft Recommender</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Airline Manager Aircraft Recommender</p>
+          <h1>FleetWise</h1>
+          <p id="aircraftDataSummary" class="header-note">Using aircraft data from the local CSV.</p>
+        </div>
+        <div class="summary-panel" aria-live="polite">
+          <span class="summary-label">Best match</span>
+          <strong id="bestRevenue">0%</strong>
+        </div>
+      </header>
+
+      <form id="calculatorForm" class="calculator" novalidate>
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Route</h2>
+          </div>
+          <div class="field-grid">
+            <label>
+              <span>Route distance</span>
+              <input id="routeDistance" name="routeDistance" type="number" min="1" step="1" inputmode="numeric" required>
+            </label>
+            <label>
+              <span>Max aircraft budget (millions)</span>
+              <input id="maxAircraftBudget" name="maxAircraftBudget" type="number" min="0" step="0.1" inputmode="decimal" placeholder="5">
+            </label>
+            <label>
+              <span>Game speed</span>
+              <select id="gameSpeedMultiplier" name="gameSpeedMultiplier">
+                <option value="1">Normal speed</option>
+                <option value="4">4x speed</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Route Demand</h2>
+          </div>
+          <div class="field-grid demand-grid">
+            <label>
+              <span>Economy demand</span>
+              <input id="economyDemand" name="economyDemand" type="number" min="0" step="1" inputmode="numeric" value="0">
+            </label>
+            <label>
+              <span>Business demand</span>
+              <input id="businessDemand" name="businessDemand" type="number" min="0" step="1" inputmode="numeric" value="0">
+            </label>
+            <label>
+              <span>First Class demand</span>
+              <input id="firstDemand" name="firstDemand" type="number" min="0" step="1" inputmode="numeric" value="0">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel wide">
+          <div class="section-heading">
+            <h2>Operating Classes</h2>
+          </div>
+          <div class="toggle-grid">
+            <label class="toggle">
+              <input id="operateEconomy" name="operateEconomy" type="checkbox" checked>
+              <span>Economy</span>
+            </label>
+            <label class="toggle">
+              <input id="operateBusiness" name="operateBusiness" type="checkbox" checked>
+              <span>Business</span>
+            </label>
+            <label class="toggle">
+              <input id="operateFirst" name="operateFirst" type="checkbox" checked>
+              <span>First Class</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel wide">
+          <div class="section-heading">
+            <h2>Class Priority</h2>
+          </div>
+          <div class="field-grid">
+            <label>
+              <span>Seat mix preference</span>
+              <select id="classPriority" name="classPriority">
+                <option value="balanced">Balanced demand fit</option>
+                <option value="premium">Prefer Business + First</option>
+                <option value="first">Prefer First Class</option>
+                <option value="business">Prefer Business Class</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel wide">
+          <div class="section-heading">
+            <h2>Efficiency Preference</h2>
+          </div>
+          <div class="toggle-grid">
+            <label class="toggle">
+              <input id="preferLowFuel" name="preferLowFuel" type="checkbox">
+              <span>Prefer lower fuel use</span>
+            </label>
+            <label class="toggle">
+              <input id="preferLowCo2" name="preferLowCo2" type="checkbox">
+              <span>Prefer lower CO2 quotas</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel wide">
+          <div class="section-heading">
+            <h2>Seat Capacity Model</h2>
+          </div>
+          <div class="field-grid capacity-model" role="group" aria-label="Seat capacity model">
+            <label for="economyUnit">
+              <span>Economy units per seat</span>
+              <input id="economyUnit" name="economyUnit" type="number" min="0.01" step="0.01" inputmode="decimal" value="1">
+            </label>
+            <label for="businessUnit">
+              <span>Business units per seat</span>
+              <input id="businessUnit" name="businessUnit" type="number" min="0.01" step="0.01" inputmode="decimal" value="2">
+            </label>
+            <label for="firstUnit">
+              <span>First Class units per seat</span>
+              <input id="firstUnit" name="firstUnit" type="number" min="0.01" step="0.01" inputmode="decimal" value="3">
+            </label>
+          </div>
+        </section>
+
+        <section class="actions">
+          <button class="primary-button" type="submit">Find Aircraft</button>
+          <button class="secondary-button" type="reset">Reset</button>
+        </section>
+      </form>
+
+      <section class="results-panel" aria-labelledby="resultsTitle">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Ranked Output</p>
+            <h2 id="resultsTitle">Recommended Aircraft</h2>
+          </div>
+          <span id="resultCount" class="result-count">0 results</span>
+        </div>
+
+        <div id="messageArea" class="message empty-state">
+          Enter route distance and class demand, then find aircraft.
+        </div>
+
+        <div id="resultsList" class="result-list" hidden></div>
+      </section>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/aircraftData.js"></script>
+    <script src="js/optimizer.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
